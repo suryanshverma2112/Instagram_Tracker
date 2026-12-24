@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS searches (
+  id SERIAL PRIMARY KEY,
+  username TEXT NOT NULL,
+  searched_at TIMESTAMPTZ DEFAULT now()
+);
