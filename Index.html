@@ -1,1 +1,66 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Tracker</title>
+    <style>
+        body { 
+            display: flex; 
+            justify-content: center;
+            font-family: Arial, sans-serif; 
+        }
+        .main {
+            border: 2px solid black; 
+            border-radius: 50px; 
+            padding: 20px; 
+            width: 300px; 
+            min-height: 300px; 
+            text-align: center; 
+        }
+        input, button { 
+            padding: 8px; 
+            margin: 4px;  
+        }
+        button { 
+            cursor: pointer; 
+            color: white; 
+            background: #cf1515; 
+            border: 0; 
+            border-radius: 6px; 
+        }
+    </style>
+</head>
+<body>
+    <div class="main">
+        <h2>Instagram Tracker</h2>
+        <form id="form">
+            <input type="text" id="username" placeholder="Enter a username" required>
+            <button>Search</button>
+        </form>
+        <div id="result" aria-live="polite"></div>
+    </div>
+    <script>
+        // Replace with your Render URL (no / at the end)
+        const API = location.hostname === 'localhost' ? '' : 'https://YOUR-APP.onrender.com';
+        const result = document.getElementById('result');
+        document.getElementById('form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('username').value.trim().replace(/^@/, '');
+            result.textContent = 'Loading...';
+            try {
+                const res = await fetch(API + '/api/user/' + encodeURIComponent(name));
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error);
+                result.innerText = `@${data.username}
+Followers: ${data.followers_count}
+Following: ${data.follows_count}
+Posts: ${data.media_count}`;
+            } catch (err) {
+                result.textContent = err.message;
+            }
+        });
+    </script>
+</body>
+</html>
