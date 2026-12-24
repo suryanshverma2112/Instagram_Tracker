@@ -18,6 +18,14 @@ app.get('/api/user/:name', async (req, res) => {
     if (!/^[A-Za-z0-9._]{1,30}$/.test(name)) {
         return res.status(400).json({ error: 'Invalid username' });
     }
+        if (process.env.DEMO === 'true') {
+        return res.json({
+            username: name + ' (sample data, not real)',
+            followers_count: 1500,
+            follows_count: 120,
+            media_count: 45
+        });
+    }
     // save the searched username in Neon
     db.query('INSERT INTO searches (username) VALUES ($1)', [name])
         .catch((e) => console.error(e.message));
